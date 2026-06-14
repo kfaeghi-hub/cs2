@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS2 Clone</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="game-container">
+  <canvas id="game-canvas" width="1024" height="768"></canvas>
+
+  <!-- ── Menu ── -->
+  <div id="menu" class="screen">
+    <h1>CS2 Clone</h1>
+    <h2>Counter-Strike 2</h2>
+    <button id="btn-play" class="btn primary">Play</button>
+    <br>
+    <div style="margin-top:30px;font-size:12px;color:#555;letter-spacing:2px;text-align:center;">
+      WASD — Move &nbsp;|&nbsp; Mouse — Aim &nbsp;|&nbsp; LMB — Shoot &nbsp;|&nbsp;
+      R — Reload &nbsp;|&nbsp; B — Buy &nbsp;|&nbsp; F — Plant &nbsp;|&nbsp; E — Defuse
+    </div>
+  </div>
+
+  <!-- ── Team Select ── -->
+  <div id="team-select" class="screen hidden">
+    <h1>Choose Side</h1>
+    <h2>Select your team</h2>
+    <div class="team-select">
+      <button id="btn-ct" class="team-btn ct">Counter-Terrorist</button>
+      <button id="btn-t"  class="team-btn t">Terrorist</button>
+    </div>
+  </div>
+
+  <!-- ── Game Over ── -->
+  <div id="game-over" class="screen hidden">
+    <div id="winner-text" class="winner"></div>
+    <div id="final-score" class="score-display"></div>
+    <button id="btn-restart" class="btn primary">Play Again</button>
+    <button id="btn-menu" class="btn">Main Menu</button>
+  </div>
+
+  <!-- ── Buy Menu ── -->
+  <div id="buy-menu"></div>
+
+  <!-- ── Round Announce ── -->
+  <div id="round-announce"></div>
+
+  <!-- ── Controls hint ── -->
+  <div id="controls-hint">
+    WASD Move &nbsp;·&nbsp; LMB Shoot &nbsp;·&nbsp; R Reload &nbsp;·&nbsp;
+    Scroll/RMB Weapon &nbsp;·&nbsp; B Buy &nbsp;·&nbsp; F Plant &nbsp;·&nbsp; E Defuse
+  </div>
+</div>
+
+<!-- Scripts — order matters -->
+<script src="js/weapons.js"></script>
+<script src="js/map.js"></script>
+<script src="js/player.js"></script>
+<script src="js/bomb.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/game.js"></script>
+
+</body>
+</html>

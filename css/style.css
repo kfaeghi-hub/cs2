@@ -1,0 +1,249 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0a0a0a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #fff;
+  overflow: hidden;
+  user-select: none;
+}
+
+#game-container {
+  position: relative;
+  width: 1024px;
+  height: 768px;
+}
+
+#game-canvas {
+  display: block;
+  background: #1a1a1a;
+  cursor: crosshair;
+  border: 2px solid #333;
+}
+
+/* ── Overlay screens ── */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 10;
+}
+
+.screen.hidden { display: none; }
+
+.screen h1 {
+  font-size: 48px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #f5a623;
+  text-shadow: 0 0 20px rgba(245,166,35,0.5);
+  margin-bottom: 8px;
+}
+
+.screen h2 {
+  font-size: 22px;
+  color: #aaa;
+  margin-bottom: 40px;
+  letter-spacing: 2px;
+}
+
+.btn {
+  padding: 14px 48px;
+  margin: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: 2px solid #f5a623;
+  background: transparent;
+  color: #f5a623;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 220px;
+}
+
+.btn:hover {
+  background: #f5a623;
+  color: #000;
+}
+
+.btn.primary {
+  background: #f5a623;
+  color: #000;
+}
+.btn.primary:hover { background: #e0951a; border-color: #e0951a; }
+
+.team-select {
+  display: flex;
+  gap: 24px;
+  margin: 20px 0;
+}
+
+.team-btn {
+  padding: 20px 40px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  border: 3px solid;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+}
+
+.team-btn.ct {
+  color: #5bc8f5;
+  border-color: #5bc8f5;
+}
+.team-btn.ct:hover, .team-btn.ct.active {
+  background: #5bc8f5;
+  color: #000;
+}
+
+.team-btn.t {
+  color: #f5a623;
+  border-color: #f5a623;
+}
+.team-btn.t:hover, .team-btn.t.active {
+  background: #f5a623;
+  color: #000;
+}
+
+/* ── Buy menu ── */
+#buy-menu {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(10, 10, 10, 0.96);
+  border: 2px solid #444;
+  padding: 20px;
+  z-index: 20;
+  min-width: 520px;
+  display: none;
+}
+
+#buy-menu.visible { display: block; }
+
+#buy-menu h3 {
+  font-size: 20px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #f5a623;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #333;
+  padding-bottom: 10px;
+}
+
+#buy-menu .money-display {
+  font-size: 28px;
+  color: #4caf50;
+  font-weight: 900;
+  margin-bottom: 16px;
+}
+
+.buy-category {
+  margin-bottom: 16px;
+}
+
+.buy-category h4 {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #888;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.buy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.buy-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border: 1px solid #333;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-size: 13px;
+}
+
+.buy-item:hover { border-color: #f5a623; background: rgba(245,166,35,0.1); }
+.buy-item.disabled { opacity: 0.4; cursor: not-allowed; }
+.buy-item.disabled:hover { border-color: #333; background: none; }
+.buy-item.owned { border-color: #4caf50; color: #4caf50; }
+
+.buy-item .item-name { font-weight: 600; }
+.buy-item .item-price { color: #f5a623; font-weight: 700; }
+
+.buy-close {
+  margin-top: 16px;
+  font-size: 12px;
+  color: #666;
+  text-align: center;
+}
+
+/* ── Round announce ── */
+#round-announce {
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-align: center;
+  pointer-events: none;
+  z-index: 15;
+  opacity: 0;
+  transition: opacity 0.3s;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+}
+
+#round-announce.visible { opacity: 1; }
+
+/* ── Game over screen ── */
+#game-over .winner {
+  font-size: 56px;
+  font-weight: 900;
+  margin-bottom: 20px;
+}
+#game-over .winner.ct { color: #5bc8f5; }
+#game-over .winner.t  { color: #f5a623; }
+
+#game-over .score-display {
+  font-size: 36px;
+  color: #fff;
+  margin-bottom: 30px;
+  letter-spacing: 4px;
+}
+
+/* ── Controls hint ── */
+#controls-hint {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: #555;
+  letter-spacing: 1px;
+  pointer-events: none;
+}
